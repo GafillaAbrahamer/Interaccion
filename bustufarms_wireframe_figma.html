@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bustufarms — Wireframe</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: #f5f2ee;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  .page {
+    width: 1280px;
+    background: #faf9f7;
+    min-height: 100vh;
+  }
+
+  /* ── PLACEHOLDERS ── */
+  .ph { background: #ddd8d0; border-radius: 3px; }
+  .ph-dark { background: #b8b2aa; border-radius: 3px; }
+  .ph-light { background: #e8e3dc; border-radius: 3px; }
+
+  /* ── NAV ── */
+  nav {
+    width: 100%;
+    background: #faf9f7;
+    border-bottom: 1px solid #e0dbd3;
+    padding: 0 80px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .nav-logo { width: 120px; height: 18px; }
+  .nav-links { display: flex; gap: 32px; flex: 1; }
+  .nav-link { width: 70px; height: 10px; }
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+  .nav-btn-ghost { width: 90px; height: 36px; border: 1.5px solid #ddd8d0; border-radius: 6px; }
+  .nav-btn-solid { width: 110px; height: 36px; background: #4A7C23; border-radius: 6px; }
+
+  /* ── SECTION WRAPPER ── */
+  section { width: 100%; padding: 80px; }
+  section.flush { padding: 0; }
+
+  /* ── 1. HERO ── */
+  .hero {
+    width: 100%;
+    height: 600px;
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        rgba(0,0,0,.04) 0px,
+        rgba(0,0,0,.04) 1px,
+        transparent 1px,
+        transparent 10px
+      ),
+      #e8e3dc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    position: relative;
+  }
+  .hero-label {
+    position: absolute;
+    top: 16px; right: 20px;
+    font-size: 11px;
+    color: #aaa;
+    font-style: italic;
+    font-family: inherit;
+  }
+  .hero-h { width: 480px; height: 28px; }
+  .hero-sub { width: 320px; height: 14px; }
+  .hero-cta {
+    width: 200px; height: 52px;
+    background: #4A7C23;
+    border-radius: 8px;
+    margin-top: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-cta-line { width: 120px; height: 12px; background: rgba(255,255,255,.55); border-radius: 3px; }
+
+  /* ── 2. ABOUT ── */
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-text { display: flex; flex-direction: column; gap: 12px; }
+  .about-title { width: 60%; height: 20px; }
+  .about-lines { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .about-img {
+    height: 340px;
+    background: #e0dbd3;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .img-placeholder svg { opacity: .2; }
+
+  /* ── 3. PRODUCTS ── */
+  .products-section { background: #f5f2ee; }
+  .products-inner { max-width: 100%; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+  }
+  .section-title { width: 220px; height: 22px; }
+  .section-link { width: 80px; height: 12px; }
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .prod-card {
+    background: #faf9f7;
+    border: 1px solid #ddd8d0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .prod-img-area {
+    height: 200px;
+    background: #e0dbd3;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .prod-img-area svg { opacity: .2; }
+  .prod-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .prod-tag { width: 55%; height: 9px; }
+  .prod-name { width: 85%; height: 14px; }
+  .prod-desc { width: 95%; height: 9px; }
+  .prod-desc2 { width: 70%; height: 9px; }
+  .prod-price { width: 30%; height: 14px; }
+  .prod-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+  .prod-btn { width: 120px; height: 36px; background: #4A7C23; border-radius: 6px; opacity: .7; }
+
+  /* ── 4. HOW IT WORKS ── */
+  .how-inner { }
+  .section-title-center { width: 300px; height: 22px; margin: 0 auto 60px; }
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr 80px 1fr 80px 1fr;
+    align-items: center;
+    gap: 0;
+  }
+  .step { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .step-icon {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: #4A7C23;
+    opacity: .25;
+  }
+  .step-title { width: 130px; height: 14px; }
+  .step-sub1 { width: 150px; height: 10px; }
+  .step-sub2 { width: 110px; height: 10px; }
+  .step-arrow {
+    display: flex; align-items: center; justify-content: center;
+    padding-bottom: 32px;
+  }
+  .arrow-line { flex: 1; height: 1px; background: #c8c2ba; }
+  .arrowhead {
+    width: 8px; height: 8px;
+    border-top: 1.5px solid #c8c2ba;
+    border-right: 1.5px solid #c8c2ba;
+    transform: rotate(45deg);
+    margin-left: -4px;
+  }
+
+  /* ── 5. SOCIAL PROOF ── */
+  .social-inner {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+  }
+  .recipe-card {
+    background: #faf9f7;
+    border: 1px solid #ddd8d0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .recipe-img { height: 260px; background: #e0dbd3; }
+  .recipe-body { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .recipe-tag { width: 40%; height: 10px; }
+  .recipe-title { width: 75%; height: 18px; }
+  .recipe-line { width: 100%; height: 9px; }
+  .recipe-line-s { width: 70%; height: 9px; }
+  .recipe-cta { width: 140px; height: 40px; background: #e0dbd3; border-radius: 6px; margin-top: 8px; }
+
+  .reviews-col { display: flex; flex-direction: column; gap: 20px; }
+  .reviews-title { width: 160px; height: 18px; margin-bottom: 4px; }
+  .review {
+    background: #faf9f7;
+    border: 1px solid #ddd8d0;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .stars { display: flex; gap: 4px; }
+  .star { width: 14px; height: 14px; background: #d4a800; border-radius: 2px; }
+  .star-empty { width: 14px; height: 14px; background: #e0dbd3; border-radius: 2px; }
+  .review-text { width: 100%; height: 9px; }
+  .review-text2 { width: 65%; height: 9px; }
+  .review-author { width: 40%; height: 9px; }
+
+  /* ── 6. LEAD CAPTURE ── */
+  .lead-section { background: #4A7C23; }
+  .lead-inner {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 20px;
+    text-align: center;
+  }
+  .lead-h { width: 380px; height: 24px; background: rgba(255,255,255,.4); border-radius: 4px; }
+  .lead-sub { width: 280px; height: 13px; background: rgba(255,255,255,.25); border-radius: 3px; }
+  .lead-form { display: flex; gap: 12px; margin-top: 12px; }
+  .lead-input {
+    width: 360px; height: 52px;
+    background: rgba(255,255,255,.9);
+    border-radius: 8px;
+  }
+  .lead-btn {
+    width: 140px; height: 52px;
+    background: #fff;
+    border-radius: 8px;
+    opacity: .85;
+  }
+
+  /* ── 7. FOOTER ── */
+  .footer-section { background: #2c2c2a; padding: 64px 80px; }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+  }
+  .footer-col { display: flex; flex-direction: column; gap: 14px; }
+  .footer-logo { width: 110px; height: 16px; background: #555; border-radius: 3px; }
+  .footer-desc { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .fd { height: 8px; background: #444; border-radius: 2px; }
+  .footer-head { width: 80px; height: 10px; background: #666; border-radius: 2px; margin-bottom: 4px; }
+  .footer-link { height: 8px; background: #444; border-radius: 2px; }
+  .footer-divider { border: none; border-top: 1px solid #3a3a38; margin-top: 48px; padding-top: 24px; }
+  .footer-bottom { display: flex; justify-content: space-between; margin-top: 24px; }
+  .footer-copy { width: 200px; height: 8px; background: #444; border-radius: 2px; }
+  .footer-socials { display: flex; gap: 12px; }
+  .social-icon { width: 28px; height: 28px; background: #444; border-radius: 50%; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- NAV -->
+  <nav>
+    <div class="ph nav-logo"></div>
+    <div class="nav-links">
+      <div class="ph nav-link"></div>
+      <div class="ph nav-link" style="width:80px"></div>
+      <div class="ph nav-link" style="width:60px"></div>
+      <div class="ph nav-link" style="width:90px"></div>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-btn-ghost"></div>
+      <div class="nav-btn-solid"></div>
+    </div>
+  </nav>
+
+  <!-- 1. HERO -->
+  <section class="flush">
+    <div class="hero">
+      <span class="hero-label">foto: paisaje Busturia / Urdaibai</span>
+      <div class="ph hero-h"></div>
+      <div class="ph-light hero-sub"></div>
+      <div class="hero-cta"><div class="hero-cta-line"></div></div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT -->
+  <section>
+    <div class="about-inner">
+      <div class="about-text">
+        <div class="ph about-title"></div>
+        <div class="about-lines">
+          <div class="ph-light" style="height:9px;width:100%;border-radius:2px"></div>
+          <div class="ph-light" style="height:9px;width:95%;border-radius:2px"></div>
+          <div class="ph-light" style="height:9px;width:88%;border-radius:2px"></div>
+          <div class="ph-light" style="height:9px;width:92%;border-radius:2px"></div>
+          <div class="ph-light" style="height:9px;width:70%;border-radius:2px"></div>
+        </div>
+        <div style="margin-top:16px">
+          <div class="ph" style="width:160px;height:44px;border-radius:7px;background:#ddd8d0"></div>
+        </div>
+      </div>
+      <div class="about-img">
+        <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+          <rect x="2" y="2" width="56" height="56" rx="4" stroke="#aaa" stroke-width="2"/>
+          <line x1="2" y1="2" x2="58" y2="58" stroke="#aaa" stroke-width="2"/>
+          <line x1="58" y1="2" x2="2" y2="58" stroke="#aaa" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PRODUCTS -->
+  <section class="products-section">
+    <div class="section-header">
+      <div class="ph section-title"></div>
+      <div class="ph-light section-link"></div>
+    </div>
+    <div class="prod-grid">
+      <!-- card 1 -->
+      <div class="prod-card">
+        <div class="prod-img-area">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="1" y="1" width="46" height="46" rx="3" stroke="#aaa" stroke-width="1.5"/><line x1="1" y1="1" x2="47" y2="47" stroke="#aaa" stroke-width="1.5"/><line x1="47" y1="1" x2="1" y2="47" stroke="#aaa" stroke-width="1.5"/></svg>
+        </div>
+        <div class="prod-body">
+          <div class="ph prod-tag"></div>
+          <div class="ph-dark prod-name"></div>
+          <div class="ph-light prod-desc"></div>
+          <div class="ph-light prod-desc2"></div>
+          <div class="prod-footer">
+            <div class="ph-dark prod-price"></div>
+            <div class="prod-btn"></div>
+          </div>
+        </div>
+      </div>
+      <!-- card 2 -->
+      <div class="prod-card">
+        <div class="prod-img-area">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="1" y="1" width="46" height="46" rx="3" stroke="#aaa" stroke-width="1.5"/><line x1="1" y1="1" x2="47" y2="47" stroke="#aaa" stroke-width="1.5"/><line x1="47" y1="1" x2="1" y2="47" stroke="#aaa" stroke-width="1.5"/></svg>
+        </div>
+        <div class="prod-body">
+          <div class="ph prod-tag"></div>
+          <div class="ph-dark prod-name"></div>
+          <div class="ph-light prod-desc"></div>
+          <div class="ph-light prod-desc2"></div>
+          <div class="prod-footer">
+            <div class="ph-dark prod-price"></div>
+            <div class="prod-btn"></div>
+          </div>
+        </div>
+      </div>
+      <!-- card 3 -->
+      <div class="prod-card">
+        <div class="prod-img-area">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="1" y="1" width="46" height="46" rx="3" stroke="#aaa" stroke-width="1.5"/><line x1="1" y1="1" x2="47" y2="47" stroke="#aaa" stroke-width="1.5"/><line x1="47" y1="1" x2="1" y2="47" stroke="#aaa" stroke-width="1.5"/></svg>
+        </div>
+        <div class="prod-body">
+          <div class="ph prod-tag"></div>
+          <div class="ph-dark prod-name"></div>
+          <div class="ph-light prod-desc"></div>
+          <div class="ph-light prod-desc2"></div>
+          <div class="prod-footer">
+            <div class="ph-dark prod-price"></div>
+            <div class="prod-btn"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. HOW IT WORKS -->
+  <section>
+    <div class="ph-light section-title-center"></div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon"></div>
+        <div class="ph step-title"></div>
+        <div class="ph-light step-sub1"></div>
+        <div class="ph-light step-sub2"></div>
+      </div>
+      <div class="step-arrow">
+        <div class="arrow-line"></div>
+        <div class="arrowhead"></div>
+      </div>
+      <div class="step">
+        <div class="step-icon"></div>
+        <div class="ph step-title"></div>
+        <div class="ph-light step-sub1"></div>
+        <div class="ph-light step-sub2"></div>
+      </div>
+      <div class="step-arrow">
+        <div class="arrow-line"></div>
+        <div class="arrowhead"></div>
+      </div>
+      <div class="step">
+        <div class="step-icon"></div>
+        <div class="ph step-title"></div>
+        <div class="ph-light step-sub1"></div>
+        <div class="ph-light step-sub2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. RECIPE + REVIEWS -->
+  <section style="background:#f5f2ee">
+    <div class="social-inner">
+      <div class="recipe-card">
+        <div class="recipe-img"></div>
+        <div class="recipe-body">
+          <div class="ph recipe-tag"></div>
+          <div class="ph recipe-title"></div>
+          <div class="ph-light recipe-line"></div>
+          <div class="ph-light recipe-line"></div>
+          <div class="ph-light recipe-line-s"></div>
+          <div class="recipe-cta"></div>
+        </div>
+      </div>
+      <div class="reviews-col">
+        <div class="ph reviews-title"></div>
+        <div class="review">
+          <div class="stars">
+            <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+          </div>
+          <div class="ph-light review-text"></div>
+          <div class="ph-light review-text2"></div>
+          <div class="ph review-author"></div>
+        </div>
+        <div class="review">
+          <div class="stars">
+            <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+          </div>
+          <div class="ph-light review-text"></div>
+          <div class="ph-light review-text2"></div>
+          <div class="ph review-author"></div>
+        </div>
+        <div class="review">
+          <div class="stars">
+            <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star-empty"></div>
+          </div>
+          <div class="ph-light review-text"></div>
+          <div class="ph-light review-text2"></div>
+          <div class="ph review-author"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. LEAD CAPTURE -->
+  <section class="lead-section">
+    <div class="lead-inner">
+      <div class="lead-h"></div>
+      <div class="lead-sub"></div>
+      <div class="lead-form">
+        <div class="lead-input"></div>
+        <div class="lead-btn"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <div class="footer-section">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <div class="footer-logo"></div>
+        <div class="footer-desc">
+          <div class="fd" style="width:90%"></div>
+          <div class="fd" style="width:78%"></div>
+          <div class="fd" style="width:55%"></div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-head"></div>
+        <div class="footer-link" style="width:75%"></div>
+        <div class="footer-link" style="width:60%"></div>
+        <div class="footer-link" style="width:70%"></div>
+        <div class="footer-link" style="width:50%"></div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-head"></div>
+        <div class="footer-link" style="width:65%"></div>
+        <div class="footer-link" style="width:80%"></div>
+        <div class="footer-link" style="width:55%"></div>
+        <div class="footer-link" style="width:70%"></div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-head"></div>
+        <div class="footer-link" style="width:70%"></div>
+        <div class="footer-link" style="width:50%"></div>
+        <div class="footer-link" style="width:65%"></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy"></div>
+      <div class="footer-socials">
+        <div class="social-icon"></div>
+        <div class="social-icon"></div>
+        <div class="social-icon"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
